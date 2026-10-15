@@ -1,0 +1,27 @@
+[app]
+name = "bottled-whatsapp"
+version = "0.1.0"
+description = "A WhatsApp client: links to your account as a device through mautrix-whatsapp's connector, with a web chat UI and a sqlite message store"
+
+[runtime.container]
+image = "Dockerfile"
+port = 8080
+
+[routing]
+health_check = "/health"
+
+[resources]
+memory_mb = 512
+# Compiling whatsmeow and cgo sqlite needs more than the app does at runtime.
+build_memory_mb = 2048
+cpu_cores = 1
+
+[data]
+# main: the message store (conversations, messages, reactions, ...). bridge: the bridge's own state — the linked
+# device's keys and session, end-to-end encryption state, ID mappings, history transferred from the phone and the
+# backfill queue.
+sqlite = ["main", "bridge"]
+# Attachment and avatar files, content-addressed under attachments/. Backed up.
+app_data = true
+# Required by the shared config, which also serves apps with importers. Not backed up.
+app_temp_data = true
