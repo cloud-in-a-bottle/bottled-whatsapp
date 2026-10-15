@@ -8,8 +8,8 @@ github.com/andreyvit/diff v0.0.0-20170406064948-c7f18ee00883 h1:bvNMNQO63//z+xNg
 github.com/andreyvit/diff v0.0.0-20170406064948-c7f18ee00883/go.mod h1:rCTlJbsFo29Kk6CurOXKm700vrz8f0KW0JNfpkRJY/8=
 github.com/beeper/argo-go v1.1.2 h1:UQI2G8F+NLfGTOmTUI0254pGKx/HUU/etbUGTJv91Fs=
 github.com/beeper/argo-go v1.1.2/go.mod h1:M+LJAnyowKVQ6Rdj6XYGEn+qcVFkb3R/MUpqkGR0hM4=
-github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015071147-a71b4b772310 h1:oaIavy7ph3DJQp+gkI7fTtDAMbLNOISdj24wk5RtoV4=
-github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015071147-a71b4b772310/go.mod h1:mJ2sYcM87+O+8CMdeQ4zw+XxmKM7pXKbQZRhMikJAEo=
+github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015175354-fc5d510d488d h1:Sil1Q+tI6w8pntHRFj+yPaAsbu4fLwX627AlToHM8wI=
+github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015175354-fc5d510d488d/go.mod h1:mJ2sYcM87+O+8CMdeQ4zw+XxmKM7pXKbQZRhMikJAEo=
 github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
 github.com/coder/websocket v1.8.15/go.mod h1:NX3SzP+inril6yawo5CQXx8+fk145lPDC6pumgx0mVg=
 github.com/coreos/go-systemd/v22 v22.7.0 h1:LAEzFkke61DFROc7zNLX/WA2i5J8gYqe0rSj9KI28KA=

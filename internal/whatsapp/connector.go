@@ -4,9 +4,12 @@ package whatsapp
 
 import (
 	"fmt"
+	"time"
 
 	"go.mau.fi/mautrix-whatsapp/pkg/connector"
+	"go.mau.fi/mautrix-whatsapp/pkg/waid"
 	"gopkg.in/yaml.v3"
+	"maunium.net/go/mautrix/bridgev2"
 	"maunium.net/go/mautrix/bridgev2/bridgeconfig"
 
 	"github.com/cloud-in-a-bottle/bottled-bridge-core/bridge"
@@ -50,6 +53,9 @@ func Options() (bridge.Options, error) {
 	// Media the phone no longer has on WhatsApp's servers isn't asked for again in bulk: a normal client only asks
 	// when you open it.
 	wa.Config.HistorySync.MediaRequests.AutoRequestMedia = false
+	// Chats are created once no more of the transfer has arrived for this long. The default of a minute leaves the
+	// app empty for a long time after linking; the phone sends its batches within seconds of each other.
+	wa.Config.HistorySync.DispatchWait = 10 * time.Second
 	if err := wa.Config.PostProcess(); err != nil {
 		return bridge.Options{}, err
 	}
@@ -58,7 +64,19 @@ func Options() (bridge.Options, error) {
 		DBOwner:     DBOwner,
 		MaxFileSize: maxFileSize,
 		Configure:   configure,
+		InitialSync: initialSync,
 	}, nil
+}
+
+// initialSyncLimit is when to stop saying the transfer is arriving, in case the phone never sends it (the connector
+// only creates the chats, and clears its flag, once some of it has arrived).
+const initialSyncLimit = 15 * time.Minute
+
+// initialSync reports whether the history transfer from the phone is still arriving: from linking until its chats
+// are created.
+func initialSync(login *bridgev2.UserLogin) bool {
+	meta, ok := login.Metadata.(*waid.UserLoginMetadata)
+	return ok && meta.HistorySyncPortalsNeedCreating && time.Since(meta.LoggedInAt.Time) < initialSyncLimit
 }
 
 // configure turns on the backfill queue: for WhatsApp it reads the history the phone already transferred, from the

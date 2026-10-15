@@ -19,6 +19,7 @@ var Branding = web.Branding{
 		"transfer to a new linked device; the phone decides how much it sends). The history then fills in here, " +
 		"newest first, in batches of 100 messages per chat every 20 seconds. Media that has expired from WhatsApp's " +
 		"servers stays missing. After that, everything new arrives live.",
+	SyncingText:           "Receiving your chats from your phone… Keep WhatsApp open on it until they appear here.",
 	IdentifierLabel:       "Phone number",
 	IdentifierPlaceholder: "Phone number, eg +1 555 123 4567",
 }

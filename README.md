@@ -10,8 +10,9 @@ your server, and puts a web chat UI on top.
    device), or *Link with phone number* to get a code to type in on the phone instead. The phone has to stay
    registered to WhatsApp and come online every couple of weeks, or WhatsApp unlinks its devices, this one included.
 2. **History.** When linking, this server asks the phone for your whole history: WhatsApp's own one-time transfer
-   to a new linked device. The phone decides how much it sends (it seems to stop at about 3 years). Each chat appears
-   with its latest 50 messages, then the rest fills in from the transfer, newest first, 100 messages per chat every
+   to a new linked device. The phone decides how much it sends (it seems to stop at about 3 years). Above the chat
+   list, the app says it's receiving them; the chats appear 10 seconds after the last batch arrives. Only
+   conversations with messages in the transfer become chats. Each chat appears with its latest 50 messages, then the rest fills in from the transfer, newest first, 100 messages per chat every
    20 seconds; that reads what the phone already sent, and downloads the media in it. Media that has expired from
    WhatsApp's servers stays missing: a normal client would ask the phone for it when you open it, and asking for all
    of it at once isn't something a normal client does.
