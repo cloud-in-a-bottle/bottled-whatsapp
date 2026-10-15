@@ -47,6 +47,33 @@ are the message history itself.
   needs lottieconverter or ffmpeg, which the image doesn't have.
 - Status updates (stories) aren't shown.
 - Linking a different WhatsApp account keeps the first account's chats in the list.
+- **This app is a linked device, so a phone has to stay the primary.** Unlike bottled-signal-client, which registers
+  as the primary device and lets phones link to it, this app can only link to a phone running the official
+  WhatsApp. If that phone stays offline for about 14 days, WhatsApp unlinks every device, this one included.
+
+### a possible improvement: being the primary
+
+The aim would be to register the account here and link phones to it, as the Signal app does. whatsmeow, the library
+under mautrix-whatsapp, only has the linked device's side of pairing (`pair.go`, `pair-code.go`), so this would need
+two things that don't exist in usable form:
+
+1. **Registering a phone number.** That goes through the phone apps' private sign-up API: an SMS or voice code, plus
+   checks that the request comes from the official app. Unofficial clients that did this, such as yowsup and
+   whatsmeow's own experimental mobile mode, were blocked or had their accounts banned quickly; anti-abuse
+   systems treat third-party primaries as the main thing to stop. Signal is different: signal-cli registers a
+   primary officially, and Signal tolerates it.
+2. **Doing the phone's job for linked devices.** That means signing each device's identity with the account key,
+   handing out the keys for synced settings and contacts, and sending history to new devices. None of it exists in
+   a form we could reuse, and WhatsApp changes it without notice.
+
+The official WhatsApp Business Platform (Cloud API) doesn't fit either. It's for business numbers, and a
+conversation can't be started outside the 24-hour window after the other person last wrote without a pre-approved
+template.
+
+A workaround is to run the official Android app in an emulator on a server as the primary, and link both this app
+and the real phone to it (WhatsApp can link one phone to another). That swaps the phone for an emulator that has to
+keep running, and it breaks WhatsApp's terms, so the account could be banned. Revisit this if WhatsApp opens up
+registration or a maintained library starts supporting it.
 
 ## development
 
