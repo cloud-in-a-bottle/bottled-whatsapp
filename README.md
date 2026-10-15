@@ -33,8 +33,7 @@ UI; see its README. This repo has what's specific to WhatsApp:
 
 - `internal/whatsapp/`: the connector and its settings (`connector.go`: full history at link time, the backfill
   queue that feeds it in, no bulk media requests) and the UI's branding and help texts (`branding.go`).
-- `core/` is a copy of bottled-bridge-core at the commit in `core/COMMIT`, which `go.mod` uses in place of the
-  module: the core's repo is private, and the container build can't download it. `just sync-core <ref>` updates it.
+- bottled-bridge-core is an ordinary Go module dependency; `just update-core <ref>` moves to a pushed commit.
 
 Everything bridgev2 and the connector keep for themselves (the linked device's keys and session, end-to-end
 encryption state, ID mappings, the history transfer while it's fed in, the backfill queue) is in the separate

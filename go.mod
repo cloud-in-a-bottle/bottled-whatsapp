@@ -2,10 +2,6 @@ module github.com/cloud-in-a-bottle/bottled-whatsapp
 
 go 1.27.0
 
-// core/ is a copy of bottled-bridge-core (see core/COMMIT and `just sync-core`): the repo is private, and the container
-// build can't download it.
-replace github.com/cloud-in-a-bottle/bottled-bridge-core => ./core
-
 require (
 	github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015071147-a71b4b772310
 	github.com/rs/zerolog v1.35.1
