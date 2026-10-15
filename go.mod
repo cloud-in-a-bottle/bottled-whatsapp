@@ -3,7 +3,7 @@ module github.com/cloud-in-a-bottle/bottled-whatsapp
 go 1.27.0
 
 require (
-	github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015185717-808dbe0021b3
+	github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015213754-581eeb9fd635
 	github.com/rs/zerolog v1.35.1
 	go.mau.fi/mautrix-whatsapp v0.2609.0
 	gopkg.in/yaml.v3 v3.0.1
