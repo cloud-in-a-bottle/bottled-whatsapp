@@ -7,7 +7,7 @@ go 1.27.0
 replace github.com/cloud-in-a-bottle/bottled-bridge-core => ./core
 
 require (
-	github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015070428-928275513f11
+	github.com/cloud-in-a-bottle/bottled-bridge-core v0.0.0-20261015070735-f810a24e5882
 	github.com/rs/zerolog v1.35.1
 	go.mau.fi/mautrix-whatsapp v0.2609.0
 	gopkg.in/yaml.v3 v3.0.1
